@@ -1,10 +1,9 @@
-import { runFlow } from '@genkit-ai/next/server';
 import { listContactInquiries } from '@/ai/flows/contact';
 import { ContactList } from './components/ContactList';
 import { Mail } from 'lucide-react';
 
 export default async function AdminPage() {
-    const inquiries = await runFlow(listContactInquiries);
+    const inquiries = await listContactInquiries();
 
     return (
         <div className="container mx-auto py-10">

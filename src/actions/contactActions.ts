@@ -1,7 +1,6 @@
 'use server';
 
 import { z } from 'zod';
-import { runFlow } from '@genkit-ai/next/server';
 import { saveContactInquiry, generateContactResponse } from '@/ai/flows/contact';
 
 const contactSchema = z.object({
@@ -18,7 +17,7 @@ export async function submitContactForm(values: z.infer<typeof contactSchema>) {
     }
 
     try {
-        await runFlow(saveContactInquiry, validation.data);
+        await saveContactInquiry(validation.data);
         return { success: true };
     } catch (error) {
         console.error(error);
@@ -28,7 +27,7 @@ export async function submitContactForm(values: z.infer<typeof contactSchema>) {
 
 export async function generateAIResponse(message: string) {
     try {
-        const response = await runFlow(generateContactResponse, message);
+        const response = await generateContactResponse(message);
         return { success: true, response };
     } catch (error) {
         console.error(error);

@@ -1,4 +1,3 @@
-import { defineFlow } from 'genkit';
 import { z } from 'zod';
 import { ai } from '../genkit';
 
@@ -30,7 +29,7 @@ const mockDb: ContactInquiry[] = [
     },
 ];
 
-export const saveContactInquiry = defineFlow(
+export const saveContactInquiry = ai.defineFlow(
   {
     name: 'saveContactInquiry',
     inputSchema: contactInquirySchema.omit({ id: true, createdAt: true, response: true }),
@@ -48,7 +47,7 @@ export const saveContactInquiry = defineFlow(
 );
 
 
-export const listContactInquiries = defineFlow(
+export const listContactInquiries = ai.defineFlow(
   {
     name: 'listContactInquiries',
     inputSchema: z.void(),
@@ -59,7 +58,7 @@ export const listContactInquiries = defineFlow(
   }
 );
 
-export const generateContactResponse = defineFlow(
+export const generateContactResponse = ai.defineFlow(
   {
     name: 'generateContactResponse',
     inputSchema: z.string(),
@@ -80,6 +79,6 @@ Draft response:`;
       },
     });
 
-    return llmResponse.text();
+    return llmResponse.text;
   }
 );
